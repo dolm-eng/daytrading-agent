@@ -9,8 +9,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import common  # noqa: I001  (ajoute la racine du projet au chemin : à importer en premier)
 import backtest
-import common
 import config
 from orb_variants import overrides
 
