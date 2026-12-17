@@ -33,3 +33,21 @@ Sur 2025-2026, à **2 bp** : rendement net > 0, Sharpe > 0,5, max DD < 15 %,
 ET rendement net encore >= 0 à 3 bp.
 Si c'est réussi : le bot de day trading passe sur cette stratégie en paper
 trading, avec l'accord de l'utilisateur. Sinon, on le dit franchement.
+
+## Résultats — 2026-12-17 (research/orb_spy_qqq.py)
+
+| Période | 1 bp | 2 bp | 3 bp | 5 bp |
+|---|---|---|---|---|
+| DEV 2020-24 (rendement/an, Sharpe) | +3,4 %, 1,22 | +2,2 %, 0,79 | +1,0 %, 0,36 | -1,4 %, -0,50 |
+| **2025-26 (jamais vu)** | +3,4 %, 1,29 | **+2,2 %, 0,85** | **+1,1 %**, 0,42 | -1,2 %, -0,45 |
+
+2025-26 à 2 bp : max DD 1,9 %, 515 trades ; 2025 +1,6 %, 2026 +2,7 %.
+DEV retrouve bien le résultat connu (+2,2 %/an, Sharpe 0,79).
+
+**Verdict : RÉUSSI** selon le critère fixé à l'avance (2 bp : > 0, Sharpe
+0,85 > 0,5, DD 1,9 % < 15 % ; 3 bp : +1,1 % >= 0).
+
+Limites : le gain est petit (~2 %/an sur le capital, moins que garder SPY) ;
+il disparaît vers 4-5 bp de frais par exécution ; le live lit les bougies
+IEX (pas SIP) pour le filtre de volume. Le paper trading est le vrai test :
+vérifier dans le journal que les frais réels restent sous ~3 bp.
