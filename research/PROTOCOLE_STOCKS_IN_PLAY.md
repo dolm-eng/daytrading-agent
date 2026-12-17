@@ -234,3 +234,22 @@ regardées. Une variante qui passe DEV doit AUSSI être positive sur le
 HOLDOUT pour aller en paper trading, et le paper trading reste le vrai test.
 Si aucune ne passe, on le dit et on n'invente pas d'autres variantes ce
 soir.
+
+### Résultats de l'amendement n°3 — 2026-12-17
+
+Coûts mesurés, entrée stop-limite 0,10 %, top 20 :
+
+| Stop | DEV 2020-24 /an | Sharpe | HOLDOUT 2025-26 /an | Sharpe |
+|---|---|---|---|---|
+| 0,10 x ATR (live) | -5,3 % | -1,11 | -5,8 % | -1,23 |
+| 0,20 x ATR | -4,7 % | -0,68 | -6,7 % | -1,10 |
+| 0,35 x ATR | -3,3 % | -0,37 | -4,2 % | -0,55 |
+| 0,50 x ATR | -5,1 % | -0,53 | -1,7 % | -0,17 |
+| aucun (sortie 15h50) | +1,5 % | 0,19 | +0,1 % | 0,06 |
+
+**Verdict : ÉCHEC** (aucune variante n'atteint Sharpe > 0,5 sur DEV).
+Sans stop, on est à peu près à zéro : à 3 bp de frais par exécution, cette
+version perd ~7 %/an, donc le léger plus n'est pas fiable. Élargir le stop
+réduit les frais mais fait aussi disparaître l'avantage de la stratégie.
+Conclusion : avec ces coûts, « stocks in play » n'a pas d'avantage
+exploitable. Conformément à l'amendement, aucune autre variante testée ce soir.
