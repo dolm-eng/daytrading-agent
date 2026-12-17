@@ -142,3 +142,49 @@ ordres à 9h50 (pour avoir le SIP) détruit l'avantage (Sharpe 0,26 à 1 bp) :
 rejeté. Limite : le paper trading Alpaca sous-estime le glissement des
 ordres stop -> des coûts mesurés sous le seuil ne prouveront pas la
 rentabilité en argent réel.
+
+## Amendement n°2 — 2026-12-17 (écrit AVANT tout résultat de ces variantes)
+
+**Constat (paper trading 2026-10-09 -> 2026-12-17, journal/executions.csv) :**
+-3 430 $ au total, dont environ 3 600 $ de coûts d'exécution. Coût moyen
+mesuré : entrée par ordre stop +12,8 bp, sortie sur stop +8,5 bp, clôture
+15h50 +1,0 bp, soit ~10 bp par exécution contre un point mort de ~2,7 bp.
+Avant frais, la stratégie est à l'équilibre. Le problème principal est donc
+l'exécution, surtout les entrées par ordre stop au marché.
+
+**Variantes testées (grille fixée à l'avance, rien d'autre) :**
+- Nombre d'actions par jour : 20 (protocole) ou **5** (les 5 au volume
+  relatif le plus élevé parmi les 20 déjà sélectionnées).
+- Entrée : ordre stop au marché (protocole) ou **ordre stop-limite** :
+  déclenché au même niveau, mais jamais acheté plus cher que
+  niveau x (1 + d) (vendu à découvert jamais moins cher que niveau x (1 - d)),
+  avec d = 0,05 %, 0,10 % ou 0,25 %. L'ordre déclenché mais non exécuté
+  reste valable jusqu'à 15h50 (comme le bot live).
+- Taille : 0,5 % de risque par trade, plafond capital / N (levier <= 1x).
+  Stop et sortie 15h50 inchangés.
+
+**Modèle de coûts (deux scénarios) :**
+1. « Mesuré » : coûts moyens du journal paper, recalculés par le script
+   depuis journal/executions.csv. Entrée stop au marché = coût mesuré des
+   entrées ; entrée stop-limite = prix simulé (<= limite) + 1 bp ;
+   sortie sur stop = coût mesuré des stops ; sortie 15h50 = coût mesuré des
+   clôtures (au moins 1 bp).
+2. Uniforme à 1 et 3 bp par exécution (comme le protocole), pour comparaison.
+
+**Simulation de l'ordre stop-limite (bougies 1 min) :**
+- Déclenchement quand la minute traverse le niveau.
+- Si la minute ouvre au-delà du niveau mais pas au-delà de la limite :
+  exécution à l'ouverture, stop vérifié sur le plus bas/haut de la minute.
+- Si elle ouvre au-delà de la limite : pas d'exécution tant que le prix ne
+  revient pas dans la limite ; exécution alors au prix limite (ou à
+  l'ouverture d'une minute qui ouvre dans la limite), stop vérifié avec la
+  règle de clôture de l'amendement n°1.
+- Sinon (niveau franchi pendant la minute) : exécution au niveau, comme avant.
+
+**Périodes :** DEV sert à comparer les variantes. Le HOLDOUT est déjà
+consommé : il est affiché pour information mais ne valide rien. La vraie
+validation reste le paper trading.
+
+**Critère pour passer une variante en paper trading :** sur DEV, avec le
+scénario « mesuré » : rendement net > 0 et Sharpe > 0,5. Si aucune variante
+ne passe, on le dit franchement.
