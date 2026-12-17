@@ -109,10 +109,17 @@ def scan(data_client, session_open: datetime, symbols=None):
 
 
 def submit_entry(trading_client, pick: sip.Pick, qty: int):
-    from alpaca.trading.enums import OrderClass, OrderSide, TimeInForce
-    from alpaca.trading.requests import StopLossRequest, StopOrderRequest
+    """Ordre d'entrée OTO (entrée + stop de protection chez Alpaca).
 
-    return trading_client.submit_order(order_data=StopOrderRequest(
+    Si config.SIP_ENTRY_LIMIT_PCT est défini : ordre STOP-LIMITE, déclenché au
+    même niveau mais jamais exécuté plus loin que niveau x (1 ± limite).
+    Recherche (amendement n°2) : les entrées stop au marché coûtaient en
+    moyenne ~13 bp en paper. Si Alpaca refuse le stop-limite, on retombe sur
+    l'ordre stop d'origine (message dans le log)."""
+    from alpaca.trading.enums import OrderClass, OrderSide, TimeInForce
+    from alpaca.trading.requests import StopLimitOrderRequest, StopLossRequest, StopOrderRequest
+
+    common = dict(
         symbol=pick.symbol,
         qty=qty,
         side=OrderSide.BUY if pick.side == "buy" else OrderSide.SELL,
@@ -120,8 +127,21 @@ def submit_entry(trading_client, pick: sip.Pick, qty: int):
         stop_price=pick.level,
         order_class=OrderClass.OTO,
         stop_loss=StopLossRequest(stop_price=pick.stop),
-        client_order_id=f"{config.ORDER_PREFIX}-{pick.symbol}-{datetime.now(timezone.utc):%Y%m%d}-{uuid.uuid4().hex[:6]}",
-    ))
+    )
+
+    def cid():
+        return f"{config.ORDER_PREFIX}-{pick.symbol}-{datetime.now(timezone.utc):%Y%m%d}-{uuid.uuid4().hex[:6]}"
+
+    pct = getattr(config, "SIP_ENTRY_LIMIT_PCT", None)
+    if pct:
+        sign = 1 if pick.side == "buy" else -1
+        limit = round(pick.level * (1 + sign * pct), 2)
+        try:
+            return trading_client.submit_order(order_data=StopLimitOrderRequest(
+                limit_price=limit, client_order_id=cid(), **common))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  [{pick.symbol}] stop-limite refusé ({exc}) -> ordre stop classique", flush=True)
+    return trading_client.submit_order(order_data=StopOrderRequest(client_order_id=cid(), **common))
 
 
 def morning_too_late(now: datetime, session_open: datetime) -> bool:

@@ -75,4 +75,9 @@ SIP_MIN_ATR = 0.50
 SIP_STOP_ATR = 0.10            # stop à 10 % de l'ATR quotidien depuis l'entrée
 SIP_RISK_PCT = 0.005           # risque max par trade
 SIP_MAX_POSITION_FRACTION = 1 / 20   # montant max par position -> exposition totale <= 1x le capital
-SIP_BREAKEVEN_BPS = 2.7        # frais par exécution au-delà desquels le backtest devient perdant
+SIP_BREAKEVEN_BPS = 2.7
+# Entrée par ordre STOP-LIMITE (depuis le 2026-12-17) : jamais plus de 0,10 %
+# au-delà du niveau de cassure. None = ordre stop au marché (version d'origine).
+# Backtest DEV 2020-2024 avec les coûts mesurés en paper : -25,6 %/an en stop
+# au marché, -5,3 %/an en stop-limite. Toujours perdant : expérience de mesure.
+SIP_ENTRY_LIMIT_PCT = 0.0010        # frais par exécution au-delà desquels le backtest devient perdant

@@ -229,10 +229,30 @@ def test_sip_morning_sends_oto_stop_orders(monkeypatch):
     live_sip.morning(tc, None, state, SimpleNamespace(dry_run=False), lambda s: None)
     assert len(tc.submitted) == 2
     buy, sell = tc.submitted
-    assert buy.type.value == "stop" and buy.order_class.value == "oto" and buy.stop_price == 50.0
+    assert buy.type.value == "stop_limit" and buy.order_class.value == "oto" and buy.stop_price == 50.0
+    assert buy.limit_price == 50.05 and sell.limit_price == 79.92  # 0,10 % au-delà du niveau, jamais plus
     assert buy.stop_loss.stop_price == 49.8 and buy.time_in_force.value == "day"
     assert sell.side.value == "sell" and sell.stop_loss.stop_price == 80.3
     assert buy.client_order_id.startswith(config.ORDER_PREFIX + "-")
+
+
+def test_sip_entry_falls_back_to_stop_if_stop_limit_refused():
+    class Refuses(FakeSipTrading):
+        def submit_order(self, order_data):
+            if order_data.type.value == "stop_limit":
+                raise RuntimeError("order type not allowed")
+            return super().submit_order(order_data)
+
+    tc = Refuses()
+    live_sip.submit_entry(tc, sip.Pick("AAA", "buy", 50.0, 49.8, 2.0, 4.0), 10)
+    assert [o.type.value for o in tc.submitted] == ["stop"]
+
+
+def test_sip_entry_stop_market_when_limit_disabled(monkeypatch):
+    monkeypatch.setattr(config, "SIP_ENTRY_LIMIT_PCT", None)
+    tc = FakeSipTrading()
+    live_sip.submit_entry(tc, sip.Pick("AAA", "buy", 50.0, 49.8, 2.0, 4.0), 10)
+    assert tc.submitted[0].type.value == "stop"
 
 
 def test_flatten_cancels_unfilled_entries_too(monkeypatch):

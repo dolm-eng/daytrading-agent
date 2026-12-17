@@ -89,6 +89,15 @@ le seul test propre restant.
   (Sharpe 1,98 à 1 bp, +0,4 %/an à 3 bp). Ordres OTO stop testés sur le
   compte paper (2 ordres test SPY/QQQ annulés, prix inatteignables).
 
+- 2026-12-17 : amendement n°2 (research/variantes_couts.py, données 1 min du
+  PC de l'utilisateur). Paper oct.-déc. 2026 : -3 430 $, coûts ~10 bp/exécution
+  (entrées stop 12,85 bp). Top 5 au lieu de 20 = pire ; entrée stop-limite =
+  perte divisée par ~5 (DEV : -25,6 %/an -> -5,3 %/an avec coûts mesurés).
+  Toujours ÉCHEC au critère. Live (accord de l'utilisateur) :
+  `config.SIP_ENTRY_LIMIT_PCT = 0.0010` (StopLimitOrderRequest OTO, repli
+  automatique sur l'ordre stop si Alpaca refuse). Vérifier dans
+  journal/executions.csv que les entrées sont des stop-limites et coûtent moins.
+
 ## Skills day-trader (.claude/skills/)
 
 2026-10-21 : ajout des 11 skills de github.com/Jakeschincariol/day-trader-skill

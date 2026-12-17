@@ -188,3 +188,27 @@ validation reste le paper trading.
 **Critère pour passer une variante en paper trading :** sur DEV, avec le
 scénario « mesuré » : rendement net > 0 et Sharpe > 0,5. Si aucune variante
 ne passe, on le dit franchement.
+
+### Résultats de l'amendement n°2 — 2026-12-17 (DEV 2020-10 -> 2024-12)
+
+Coûts mesurés en paper : entrée stop 12,85 bp, sortie sur stop 8,5 bp, clôture 1,03 bp.
+
+| Variante | Rendement/an (coûts mesurés) | Sharpe | Max DD | 1 bp | 3 bp |
+|---|---|---|---|---|---|
+| top 20, stop au marché (actuel) | -25,6 % | -6,19 | 71,8 % | +7,9 % | -0,6 % |
+| top 20, stop-limite 0,05 / 0,10 / 0,25 % | -5,3 % | -1,11 | 24,7 % | +7,8 % | -0,7 % |
+| top 5, stop au marché | -29,1 % | -3,83 | 77,2 % | +3,0 % | -5,1 % |
+| top 5, stop-limite 0,05 / 0,10 / 0,25 % | -9,4 à -9,7 % | -1,1 | 42 % | +3,0 à 3,3 % | -5 % |
+
+**Verdict selon le critère fixé à l'avance : ÉCHEC** (aucune variante > 0
+avec les coûts mesurés).
+
+Ce qu'on apprend :
+- Le stop-limite divise la perte par ~5 : en simulation 1 min, le prix
+  dépasse rarement le niveau de plus de 0,05 % au déclenchement, donc les
+  ~13 bp payés en paper sur les entrées viennent de l'exécution elle-même.
+  La limite exacte (0,05 à 0,25 %) ne change presque rien.
+- Garder 5 actions au lieu de 20 fait PIRE : moins de diversification,
+  positions 4 fois plus grosses, l'avantage moyen par trade ne change pas.
+- Le reste de la perte vient des sorties sur stop (~8,5 bp) : un stop de
+  protection ne peut pas être plafonné sans risquer de ne pas sortir.
