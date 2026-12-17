@@ -98,6 +98,13 @@ le seul test propre restant.
   automatique sur l'ordre stop si Alpaca refuse). Vérifier dans
   journal/executions.csv que les entrées sont des stop-limites et coûtent moins.
 
+- 2026-12-17 (soir) : amendement n°3 (largeur du stop) = ÉCHEC. Test ORB15
+  SPY+QQQ sur 2025-26 (research/PROTOCOLE_ORB_SPY_QQQ.md) = RÉUSSI au critère
+  fixé avant le test (2 bp : +2,2 %/an, Sharpe 0,85, DD 1,9 %). Avec l'accord
+  de l'utilisateur : STRATEGY = "orb", WATCHLIST = ["SPY", "QQQ"]. Les jobs
+  morning (jusqu'à 11h35 NY) et close existants s'appliquent. À surveiller :
+  frais réels < ~3 bp dans le journal.
+
 ## Skills day-trader (.claude/skills/)
 
 2026-10-21 : ajout des 11 skills de github.com/Jakeschincariol/day-trader-skill

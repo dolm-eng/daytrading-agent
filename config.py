@@ -14,11 +14,9 @@ pendant la nuit.
 WATCHLIST = [
     "SPY",   # ETF S&P 500
     "QQQ",   # ETF Nasdaq 100
-    "AAPL",
-    "MSFT",
-    "NVDA",
-    "AMZN",
 ]
+# Depuis le 2026-12-17 : SPY + QQQ seulement (research/PROTOCOLE_ORB_SPY_QQQ.md).
+# 2025-26 (jamais vu avant le test), 2 bp : +2,2 %/an, Sharpe 0,85, DD 1,9 %.
 
 # --- Bougies ---
 BAR_MINUTES = 5               # bougies de 5 minutes
@@ -62,7 +60,7 @@ MORNING_MAX_DELAY_MINUTES = 10  # stocks in play : aucun ordre d'entrée envoyé
 #                    EXPÉRIENCE DE MESURE : stratégie NON validée (échec au
 #                    critère à 3 bp de frais) ; on mesure les vrais frais d'exécution.
 # "orb"            : cassure du range d'ouverture sur WATCHLIST (version d'origine).
-STRATEGY = "stocks_in_play"
+STRATEGY = "orb"
 
 # --- Stocks in play ---
 SIP_UNIVERSE_FILE = "universe_sip.txt"   # 300 actions liquides, liste figée au 31/12/2024
