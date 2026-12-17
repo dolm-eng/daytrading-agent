@@ -212,3 +212,25 @@ Ce qu'on apprend :
   positions 4 fois plus grosses, l'avantage moyen par trade ne change pas.
 - Le reste de la perte vient des sorties sur stop (~8,5 bp) : un stop de
   protection ne peut pas être plafonné sans risquer de ne pas sortir.
+
+## Amendement n°3 — 2026-12-17 soir (écrit AVANT tout résultat de ces variantes)
+
+**Idée unique testée :** élargir le stop. Avec un stop à 10 % de l'ATR
+(~0,3 % du prix), les ~10 bp de frais d'un aller-retour représentent environ
+un tiers du risque de chaque trade. Plus le stop est large, plus les frais
+pèsent peu par rapport au mouvement visé, et moins on paie de sorties sur
+stop (8,5 bp chacune en paper).
+
+**Grille (rien d'autre) :** stop à 0,10 / 0,20 / 0,35 / 0,50 x ATR(14), ou
+**aucun stop** (sortie seulement à 15h50). Tout le reste est fixé : top 20,
+entrée stop-limite 0,10 % (version live depuis le 2026-12-17), sortie 15h50,
+risque 0,5 % par trade avec plafond capital / 20 (levier <= 1x ; sans stop,
+chaque position = capital / 20). Coûts « mesurés » de l'amendement n°2.
+
+**Critère, fixé à l'avance :** sur DEV, rendement net > 0 et Sharpe > 0,5
+avec les coûts mesurés. Le HOLDOUT (2025-01 -> 2026-10) a déjà servi pour
+la version à 0,10 x ATR seulement ; les autres largeurs n'y ont jamais été
+regardées. Une variante qui passe DEV doit AUSSI être positive sur le
+HOLDOUT pour aller en paper trading, et le paper trading reste le vrai test.
+Si aucune ne passe, on le dit et on n'invente pas d'autres variantes ce
+soir.
