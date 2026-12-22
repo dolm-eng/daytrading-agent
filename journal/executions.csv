@@ -751,3 +751,5 @@ date,symbole,type,sens,qty,reference,execution,cout_bp
 2026-12-17,LEN,stop,sell,71.0,66.86,66.703239,23.45
 2026-12-17,UNP,entree,buy,17.0,276.66,276.935294,9.95
 2026-12-17,UNP,stop,sell,17.0,276.08,275.78,10.87
+2026-12-22,SPY,stop,buy,33.0,727.96,727.946364,-0.19
+2026-12-22,QQQ,stop,buy,36.0,668.44,668.47,0.45
